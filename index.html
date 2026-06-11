@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易鑑領道｜以易觀勢，以鑑修身，以道領人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --ink-mid: #3d2e1a;
+  --ink-light: #7a6654;
+  --paper: #f5f0e8;
+  --paper-warm: #ede6d6;
+  --paper-dark: #d9cebc;
+  --gold: #b8943f;
+  --gold-light: #d4ae5c;
+  --gold-pale: #f0e0a8;
+  --red: #8b1a1a;
+  --red-light: #c44040;
+  --jade: #3a6b5a;
+  --jade-light: #5a9080;
+  --shadow: rgba(26,18,8,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans TC', serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper-warm); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 64px;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--paper-dark);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+.nav-logo {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper) !important;
+  padding: 0.5rem 1.25rem;
+  border-radius: 2px;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.1em !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+  background: var(--paper);
+  flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 5rem 6rem 10vw;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-subtitle {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink-light);
+  letter-spacing: 0.2em;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-tagline {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.875rem 2rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid var(--ink);
+}
+.btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.875rem 2rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 1px solid var(--paper-dark);
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.hero-book-visual {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.8s forwards;
+}
+
+.book-cover {
+  width: 280px;
+  aspect-ratio: 3/4.2;
+  background: linear-gradient(135deg, #2a1f10 0%, #1a1208 100%);
+  border: 1px solid var(--gold);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  box-shadow: -20px 20px 60px rgba(0,0,0,0.5), 4px 0 0 var(--gold-light), 8px 0 0 #1a1208;
+  padding: 2rem;
+  text-align: center;
+}
+.book-cover::before {
+  content: '';
+  position: absolute; inset: 8px;
+  border: 1px solid rgba(184,148,63,0.3);
+  pointer-events: none;
+}
+.book-cover-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  writing-mode: vertical-rl;
+  margin-bottom: 1.5rem;
+}
+.book-cover-sub {
+  font-size: 0.65rem;
+  color: var(--gold-pale);
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+.book-cover-trigrams {
+  position: absolute; bottom: 2rem;
+  font-size: 1.4rem;
+  color: var(--gold);
+  opacity: 0.6;
+  letter-spacing: 0.5rem;
+}
+.book-cover-author {
+  position: absolute; top: 2rem; right: 1.5rem;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.7rem;
+  color: var(--gold-pale);
+  opacity: 0.6;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.15em;
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(184,148,63,0.05) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(184,148,63,0.03) 0%, transparent 50%);
+}
+
+.hero-hexagram-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20rem;
+  color: rgba(184,148,63,0.03);
+  font-family: 'Noto Serif TC', serif;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--ink);
+  padding: 2.5rem 10vw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.5);
+  letter-spacing: 0.2em;
+}
+
+/* ── SECTIONS ── */
+section { padding: 7rem 10vw; }
+
+.section-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+.section-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.section-divider {
+  width: 40px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 2.5rem;
+}
+.section-text {
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--ink-mid);
+  max-width: 680px;
+}
+
+/* ── ABOUT ── */
+#about {
+  background: var(--paper-warm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-quote {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-mid);
+  border-left: 3px solid var(--gold);
+  padding-left: 2rem;
+  margin: 2.5rem 0;
+  font-style: italic;
+}
+
+.author-card {
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  padding: 2.5rem;
+  position: relative;
+}
+.author-card::before {
+  content: '作者';
+  position: absolute; top: -0.6rem; left: 1.5rem;
+  background: var(--paper-warm);
+  padding: 0 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.author-name {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.author-meta {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+.author-bio {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--ink-mid);
+}
+.author-works {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--paper-dark);
+}
+.author-works-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.works-list {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.work-tag {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--paper-dark);
+  color: var(--ink-mid);
+  letter-spacing: 0.05em;
+}
+
+/* ── HEXAGRAMS / CATALOGUE ── */
+#catalogue {
+  background: var(--ink);
+  padding: 7rem 10vw;
+}
+#catalogue .section-title { color: var(--paper); }
+#catalogue .section-text { color: rgba(245,240,232,0.6); }
+
+.catalogue-header { margin-bottom: 4rem; }
+
+.filter-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+.filter-tab {
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(245,240,232,0.2);
+  color: rgba(245,240,232,0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-tab:hover, .filter-tab.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(184,148,63,0.08);
+}
+
+.hexagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: rgba(245,240,232,0.08);
+  margin-top: 2rem;
+}
+
+.hexagram-card {
+  background: var(--ink);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.hexagram-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.hexagram-card:hover {
+  background: #221a0d;
+  border-color: rgba(184,148,63,0.3);
+}
+.hexagram-card:hover::before { transform: scaleX(1); }
+.hexagram-card.failure { background: #1a0d0d; }
+.hexagram-card.failure:hover { background: #221010; }
+
+.card-number {
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+}
+.card-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem;
+  color: var(--paper);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+.card-gua {
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.4);
+  letter-spacing: 0.1em;
+}
+.card-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.1em;
+  border-radius: 1px;
+}
+.badge-failure { background: rgba(139,26,26,0.3); color: #e08080; border: 1px solid rgba(139,26,26,0.4); }
+.badge-process { background: rgba(58,107,90,0.3); color: #80c0a8; border: 1px solid rgba(58,107,90,0.4); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(26,18,8,0.85);
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--paper);
+  max-width: 720px; width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal-header {
+  background: var(--ink);
+  padding: 2rem 2.5rem;
+  position: sticky; top: 0; z-index: 1;
+}
+.modal-lesson {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.modal-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 0.25rem;
+}
+.modal-gua {
+  font-size: 0.8rem;
+  color: rgba(245,240,232,0.5);
+  letter-spacing: 0.1em;
+}
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: none; border: none; cursor: pointer;
+  color: rgba(245,240,232,0.5); font-size: 1.25rem;
+  transition: color 0.2s; line-height: 1;
+}
+.modal-close:hover { color: var(--paper); }
+.modal-body { padding: 2.5rem; }
+.modal-story {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--ink-mid);
+  white-space: pre-line;
+}
+.modal-wisdom {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--paper-warm);
+  border-left: 3px solid var(--gold);
+}
+.modal-wisdom-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.modal-wisdom-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--ink);
+  font-style: italic;
+}
+.modal-xiang {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--paper-dark);
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  font-family: 'Noto Serif TC', serif;
+}
+
+/* ── FEATURED ── */
+#featured { background: var(--paper-warm); }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.featured-card {
+  background: var(--paper);
+  border: 1px solid var(--paper-dark);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.featured-card:hover {
+  box-shadow: 0 8px 40px var(--shadow);
+  transform: translateY(-3px);
+}
+.featured-card-accent {
+  height: 3px;
+  background: var(--gold);
+}
+.featured-card.red-accent .featured-card-accent { background: var(--red); }
+.featured-card.jade-accent .featured-card-accent { background: var(--jade); }
+
+.featured-card-body { padding: 2rem; }
+.featured-card-num {
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+}
+.featured-card-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.featured-card-gua {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+}
+.featured-card-excerpt {
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.featured-card-footer {
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--paper-dark);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.featured-read-more {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+.featured-badge {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--red-light);
+  color: var(--red-light);
+  letter-spacing: 0.1em;
+}
+
+/* ── PHILOSOPHY ── */
+#philosophy {
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.philosophy-sticky {
+  position: sticky; top: 80px;
+}
+
+.trigram-display {
+  margin-top: 2rem;
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.trigram-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.trigram-symbol {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.trigram-name {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-light);
+}
+
+.philosophy-cards {
+  display: flex; flex-direction: column; gap: 2rem;
+}
+
+.phi-card {
+  padding: 2.5rem;
+  border: 1px solid var(--paper-dark);
+  position: relative;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.6s;
+}
+.phi-card.visible { opacity: 1; transform: translateX(0); }
+.phi-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.4s 0.2s;
+}
+.phi-card.visible::before { height: 100%; }
+.phi-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.phi-card-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.phi-card-text {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--ink-mid);
+}
+
+/* ── PREFACE ── */
+#preface {
+  background: var(--ink);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#preface::before {
+  content: '☰';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 40rem;
+  color: rgba(184,148,63,0.02);
+  pointer-events: none;
+  font-family: sans-serif;
+}
+.preface-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+.preface-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  color: rgba(245,240,232,0.75);
+  margin-bottom: 1.5rem;
+  white-space: pre-line;
+}
+.preface-sign {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-top: 2rem;
+}
+#preface .section-title { color: var(--paper); }
+#preface .section-divider { margin: 0 auto 2.5rem; }
+
+/* ── CTA ── */
+#cta {
+  background: var(--gold);
+  padding: 6rem 10vw;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4rem;
+}
+.cta-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.cta-sub {
+  font-size: 0.95rem;
+  color: rgba(26,18,8,0.65);
+  letter-spacing: 0.05em;
+}
+.btn-dark {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1rem 2.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+  white-space: nowrap;
+  border: 1px solid var(--ink);
+}
+.btn-dark:hover { background: transparent; color: var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  background: #0f0b06;
+  padding: 4rem 10vw 2rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(245,240,232,0.08);
+  margin-bottom: 2rem;
+}
+.footer-brand {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+.footer-tagline {
+  font-size: 0.8rem;
+  color: rgba(245,240,232,0.4);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+.footer-col h4 {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a {
+  font-size: 0.8rem;
+  color: rgba(245,240,232,0.4);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.2);
+  letter-spacing: 0.05em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SEARCH ── */
+.search-bar {
+  display: flex; gap: 0;
+  margin-top: 2rem;
+  max-width: 480px;
+}
+.search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: rgba(245,240,232,0.05);
+  border: 1px solid rgba(245,240,232,0.15);
+  border-right: none;
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-family: 'Noto Sans TC', sans-serif;
+  outline: none;
+}
+.search-input::placeholder { color: rgba(245,240,232,0.3); }
+.search-input:focus { border-color: var(--gold); background: rgba(245,240,232,0.08); }
+.search-btn {
+  padding: 0.75rem 1.25rem;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+.search-btn:hover { background: var(--gold-light); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  #hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 8rem 5vw 4rem; }
+  .hero-right { height: 50vw; min-height: 360px; }
+  #about { grid-template-columns: 1fr; gap: 3rem; }
+  #philosophy { grid-template-columns: 1fr; }
+  .philosophy-sticky { position: static; }
+  #cta { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .featured-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 5rem 5vw; }
+  #cta { padding: 4rem 5vw; }
+  .stats-bar { padding: 2rem 5vw; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .book-cover { width: 180px; }
+  .book-cover-title { font-size: 2rem; }
+  .hexagram-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .modal { margin: 0; max-height: 95vh; }
+  .modal-body { padding: 1.5rem; }
+}
+
+/* ── BACK TO TOP ── */
+.back-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: all 0.3s;
+  font-size: 1rem;
+  z-index: 500;
+}
+.back-top.visible { opacity: 1; pointer-events: all; }
+.back-top:hover { background: var(--gold); color: var(--ink); }
+
+/* Progress bar */
+.reading-progress {
+  position: fixed; top: 64px; left: 0; right: 0;
+  height: 2px; background: transparent; z-index: 999;
+}
+.reading-progress-bar {
+  height: 100%; background: var(--gold);
+  width: 0%; transition: width 0.1s;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">易鑑<span>領道</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">關於本書</a></li>
+    <li><a href="#catalogue">六十四卦</a></li>
+    <li><a href="#featured">精選篇章</a></li>
+    <li><a href="#philosophy">易學精神</a></li>
+    <li><a href="#preface" class="nav-cta">閱讀序言</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="選單">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-nav-link">關於本書</a>
+  <a href="#catalogue" class="mobile-nav-link">六十四卦</a>
+  <a href="#featured" class="mobile-nav-link">精選篇章</a>
+  <a href="#philosophy" class="mobile-nav-link">易學精神</a>
+  <a href="#preface" class="mobile-nav-link">閱讀序言</a>
+</div>
+
+<!-- READING PROGRESS -->
+<div class="reading-progress"><div class="reading-progress-bar" id="progressBar"></div></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">2024 · 陳易生 著</span>
+    <h1 class="hero-title">易鑑<em>領道</em></h1>
+    <p class="hero-subtitle">以易觀勢，以鑑修身，以道領人</p>
+    <p class="hero-tagline">從六十四卦中看懂局勢、看見自己、看清未來。<br>每一卦都是一面鏡子，照見領導者的格局與修為。</p>
+    <div class="hero-actions">
+      <a href="#catalogue" class="btn-primary">探索六十四卦 →</a>
+      <a href="#preface" class="btn-secondary">閱讀序言</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-hexagram-bg">☰</div>
+    <div class="hero-book-visual">
+      <div class="book-cover">
+        <div class="book-cover-author">陳易生 著</div>
+        <div class="book-cover-title">易鑑領道</div>
+        <div class="book-cover-sub">以易觀勢・以鑑修身・以道領人</div>
+        <div class="book-cover-trigrams">☰☷☳☵</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <span class="stat-number">六四</span>
+    <span class="stat-label">卦象故事</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">十</span>
+    <span class="stat-label">反面示範篇章</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">三千</span>
+    <span class="stat-label">年易學智慧</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">一</span>
+    <span class="stat-label">本完整領導者地圖</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-content reveal">
+    <span class="section-eyebrow">關於本書</span>
+    <h2 class="section-title">以六十四卦<br>繪製領導者地圖</h2>
+    <div class="section-divider"></div>
+    <p class="section-text">本書並非占卜之書，而是一部以六十四卦為框架的領導智慧故事集。每一卦對應一個領導者在真實商業情境中的選擇與成長；每一章折射出一種處世的哲學；六十四章合而為一，便是一幅完整的領導者地圖。</p>
+    <blockquote class="about-quote">「最後一卦未濟，水火未交，意味著事情永遠沒有完全完成。這是易經最深邃的提醒：領導者的旅程從來沒有終點，只有下一個開始。」</blockquote>
+    <p class="section-text">書中有十個章節採用「失敗收場」、「過程為主」、「反面示範」等多元敘事策略，以豐富全書的節奏與厚度。</p>
+  </div>
+  <div class="reveal">
+    <div class="author-card">
+      <div class="author-name">陳易生</div>
+      <div class="author-meta">1955年生於金門・輔仁大學大傳系</div>
+      <p class="author-bio">提出《時間相位易斷》動態決策模型，以天時 × 人事的雙軌系統解析事件結構；並設計《易經麻將》作為卦象教具，將古代象數轉化為現代可操作方法。致力讓《易經》走出神秘、回到現實，成為人人皆可使用的「時間定位學」。</p>
+      <div class="author-works">
+        <div class="author-works-label">著作</div>
+        <div class="works-list">
+          <span class="work-tag">時間相位易斷</span>
+          <span class="work-tag">變局</span>
+          <span class="work-tag">人間六十四卦</span>
+          <span class="work-tag">時位</span>
+          <span class="work-tag">洛書之眼</span>
+          <span class="work-tag">萬劫青鸞</span>
+          <span class="work-tag">歸元</span>
+          <span class="work-tag">山水之間</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <div class="catalogue-header reveal">
+    <span class="section-eyebrow" style="color:var(--gold);">六十四卦全覽</span>
+    <h2 class="section-title">六十四個處境<br>六十四種領導智慧</h2>
+    <div class="section-divider"></div>
+    <p class="section-text">從乾卦龍的六個時刻到未濟卦的永遠在路上，點擊任一卦象，閱讀完整故事。</p>
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="搜尋卦名、主題、關鍵字…">
+      <button class="search-btn" onclick="searchHexagrams()">搜</button>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCards('all', this)">全部</button>
+      <button class="filter-tab" onclick="filterCards('success', this)">成功篇</button>
+      <button class="filter-tab" onclick="filterCards('failure', this)">反面示範</button>
+      <button class="filter-tab" onclick="filterCards('process', this)">過程篇</button>
+    </div>
+  </div>
+  <div class="hexagram-grid" id="hexagramGrid"></div>
+</section>
+
+<!-- FEATURED -->
+<section id="featured">
+  <span class="section-eyebrow">精選篇章</span>
+  <h2 class="section-title reveal">編輯精選·不可錯過的故事</h2>
+  <div class="section-divider reveal"></div>
+  <div class="featured-grid" id="featuredGrid"></div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="philosophy-sticky reveal">
+    <span class="section-eyebrow">易學精神</span>
+    <h2 class="section-title">三千年前<br>的領導學</h2>
+    <div class="section-divider"></div>
+    <p class="section-text">易經不是神秘學，是人類對「變化」最深刻的觀察與系統。</p>
+    <div class="trigram-display">
+      <div class="trigram-item"><span class="trigram-symbol">☰</span><span class="trigram-name">乾</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☷</span><span class="trigram-name">坤</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☳</span><span class="trigram-name">震</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☵</span><span class="trigram-name">坎</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☶</span><span class="trigram-name">艮</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☴</span><span class="trigram-name">巽</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☲</span><span class="trigram-name">離</span></div>
+      <div class="trigram-item"><span class="trigram-symbol">☱</span><span class="trigram-name">兌</span></div>
+    </div>
+  </div>
+  <div class="philosophy-cards">
+    <div class="phi-card">
+      <div class="phi-card-icon">☯</div>
+      <h3 class="phi-card-title">以易觀勢——讀懂局勢的眼光</h3>
+      <p class="phi-card-text">易經的核心是「變」。六十四卦涵蓋了人間所有情境的原型——繁榮與衰退、前進與撤退、剛強與柔順。真正的領導者懂得在哪個卦象的情境中，採取那個情境最合適的行動。</p>
+    </div>
+    <div class="phi-card">
+      <div class="phi-card-icon">🪞</div>
+      <h3 class="phi-card-title">以鑑修身——自我覺察的鏡子</h3>
+      <p class="phi-card-text">每一卦都是一面鏡子。潛龍還是亢龍？厚德載物還是執意爭訟？易經不評判，它只是讓你清楚地看見自己在哪裡，以及那個位置需要你做什麼。</p>
+    </div>
+    <div class="phi-card">
+      <div class="phi-card-icon">🧭</div>
+      <h3 class="phi-card-title">以道領人——不變的核心原則</h3>
+      <p class="phi-card-text">在變化萬端的世界裡，有些東西是不變的：誠信、謙遜、長遠眼光、對人性的深刻理解。這就是「道」——領導者最終依靠的根本。</p>
+    </div>
+    <div class="phi-card">
+      <div class="phi-card-icon">🌱</div>
+      <h3 class="phi-card-title">未濟——永遠在路上的心態</h3>
+      <p class="phi-card-text">易經以「未濟」終結六十四卦，而不是「既濟」。這是最深的智慧：完成不是終點，「在路上」才是領導者恆常的狀態。最成熟的領導者，承認自己永遠沒有「到了」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREFACE -->
+<section id="preface">
+  <div class="preface-content reveal">
+    <span class="section-eyebrow" style="color:var(--gold);">序言</span>
+    <h2 class="section-title" style="color:var(--paper);">易經這部誕生於<br>三千年前的智慧之書</h2>
+    <div class="section-divider" style="background:var(--gold);"></div>
+    <p class="preface-text">易經這部誕生於三千年前的智慧之書，以六十四卦涵蓋了天地萬物的變化法則，也涵蓋了人生所有處境的應對之道。
+
+歷代君王以之治國，將帥以之用兵，商人以之謀算，文人以之修身。今日，我們用它來思考領導力的本質。
+
+從乾卦龍的六個時刻，到坤卦大地的沉默承載；從屯卦初創者的黑暗十分鐘，到需卦的等待六年——六十四個故事，是六十四種真實的人性，也是六十四種領導者可能走過的路。</p>
+    <p class="preface-text">願這六十四個故事，陪伴每一位在路上的領導者，在變化中找到不變的根，在困難中看見成長的機會，在成功中保持謙遜的心。</p>
+    <div class="preface-sign">— 陳易生</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta" class="reveal">
+  <div>
+    <h2 class="cta-title">開始你的六十四卦之旅</h2>
+    <p class="cta-sub">每一個時刻都重要。你現在在哪一爻，你自己最清楚。</p>
+  </div>
+  <a href="#catalogue" class="btn-dark">探索全部六十四課 →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">易鑑領道</div>
+      <p class="footer-tagline">以易觀勢，以鑑修身，以道領人<br>從六十四卦中看懂局勢、看見自己、看清未來。</p>
+    </div>
+    <div class="footer-col">
+      <h4>本書</h4>
+      <ul>
+        <li><a href="#about">關於本書</a></li>
+        <li><a href="#preface">序言</a></li>
+        <li><a href="#catalogue">六十四卦</a></li>
+        <li><a href="#featured">精選篇章</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>作者</h4>
+      <ul>
+        <li><a href="#about">陳易生簡介</a></li>
+        <li><a href="#about">著作列表</a></li>
+        <li><a href="#philosophy">易學理論</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>主題分類</h4>
+      <ul>
+        <li><a href="#catalogue">成功篇章</a></li>
+        <li><a href="#catalogue">反面示範</a></li>
+        <li><a href="#catalogue">過程篇章</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 易鑑領道 · 陳易生著</span>
+    <span>以易觀勢 · 以鑑修身 · 以道領人</span>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂部">↑</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-lesson" id="modalLesson"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-gua" id="modalGua"></div>
+      <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-xiang" id="modalXiang"></div>
+      <div class="modal-story" id="modalStory"></div>
+      <div class="modal-wisdom">
+        <div class="modal-wisdom-label">易鑑領道・核心洞見</div>
+        <div class="modal-wisdom-text" id="modalWisdom"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const hexagrams = [
+  { id:1, title:'龍的六個時刻', gua:'乾', xiang:'天行健，君子以自強不息', type:'success',
+    story:`魏仲勳把乾卦六爻貼在辦公室牆上，從三十歲創業一直到六十二歲退休。
+
+三十歲他是潛龍，沒有資源，沒有名氣，在沒有窗戶的地下室辦公，整夜敲程式碼。他告訴自己：潛龍勿用，潛是在等待，不是放棄。
+
+三十五歲見龍在田，他的第一個產品上線，獲得了第一批用戶，有人開始注意到他。他第一次出現在行業媒體上，照片拍得不好，但他剪下來夾在筆記本裡，因為那是他被「看見」的第一次。
+
+四十歲君子終日乾乾，夕惕若厲，無咎。那是他最累的一段時間，公司從三十人擴張到三百人，每天要做一百個決定。他學會了一件事：警惕不是恐懼，是清醒。
+
+四十五歲或躍在淵，他面對一個選擇：接受大公司收購，或繼續獨立？他選擇留下來，跳入了更大的水域。
+
+五十歲飛龍在天，公司上市那天，他站在交易所門口哭了，不是因為錢，是因為他想起了那個地下室，那個沒有窗戶的早晨。
+
+六十歲亢龍有悔。他說：「我最大的遺憾是我在飛得最高的那幾年沒有好好聽別人說話。我以為我看得最清楚，其實我看得最窄。」亢龍有悔，不是失敗，是覺醒。`,
+    wisdom:'自強不息不是永遠向上衝的蠻勇，而是在生命每一個時刻做那個時刻最應該做的事。潛時安於潛，飛時不忘悔，這才是乾卦真正的精神。' },
+
+  { id:2, title:'大地不說話', gua:'坤', xiang:'地勢坤，君子以厚德載物', type:'success',
+    story:`謝淑芬做了三十年的企業內訓講師，沒有人知道她的名字，但業界幾乎所有知名的領導者都曾在某個週末的課堂上聽過她說話。
+
+她不出書，不開講座，不上媒體。她說：「我的工作是讓別人看見自己，不是讓別人看見我。」
+
+坤卦說：「含章可貞。」把光彩藏在內裡，才能守正。真正的厚德，不是表演出來的，是一種長久以來的存在方式。
+
+她的課有一個特點：她從不直接給答案。一個學員曾說：「我在你的課上學到的最重要的事，是你問了我一個問題，那個問題讓我在接下來的兩年裡一直在想。」
+
+她說：「大地不告訴種子怎麼長，它只是提供土壤，讓種子自己決定方向。」
+
+她的學員裡有三位後來成了上市公司的董事長，有七位成為各自領域的重要人物。他們在公開場合被問到誰影響了他們，說出的名字五花八門，但很少有人提到謝淑芬。不是因為忘了，是因為她的影響已經成為他們自己的一部分，說不清從哪裡來。
+
+她退休前有個學員送她一幅字：「厚德載物。」她說：「我不知道我有沒有做到，但這是我這輩子想成為的東西。大地不問自己夠不夠寬廣，它只是繼續承載。我也只是繼續做下去而已。」`,
+    wisdom:'最深沉的領導力，往往是最安靜的那一種。大地不言，卻讓萬物生長。厚德不是積累出來的形象，是每天的選擇：選擇承載而不是佔據；選擇讓別人發光而不是讓自己更亮。' },
+
+  { id:3, title:'萬物初生的那種艱難', gua:'屯', xiang:'雲雷屯，君子以經綸', type:'process',
+    story:`創業第一年，謝承安有一個習慣：每天晚上在所有人離開辦公室之後，他一個人坐在黑暗中待十分鐘。不是在思考，不是在冥想，只是坐著。
+
+他說那十分鐘是他留給自己的時間，讓自己感受那天發生的所有事情：那個沒談成的客戶，那個出了問題的功能，那個說話刺人的投資人，那個累到說不出話的工程師。
+
+「我不想讓這些事情像水一樣流過去，」他說，「它們是真的發生了，我要讓自己真的感受到。」
+
+謝承安的公司在第三年幾乎沒有成長，不是因為產品不好，是市場還沒準備好。那一年很多投資人失去了耐心，說：「你的增速太慢了。」他回答：「我的根還沒長夠深。」
+
+「經綸，」他解釋，「是織布的過程：先把線理清楚，再一根一根地穿，急不得。初創最大的錯誤不是做得太少，是在根還沒長穩的時候就急著往上衝。」
+
+後來市場成熟了，他的公司突然就起飛了——不是突然，是那三年慢慢積累的根，在土壤終於鬆動的時候一口氣衝出來了。
+
+他說最感謝的是那十分鐘的黑暗。「創業就是在還沒有任何保證的情況下，每天說服自己繼續走下去。那十分鐘是我讓自己誠實的時候。」`,
+    wisdom:'初創的艱難不是考驗你有多厲害，而是考驗你能不能在什麼保證都沒有的情況下，一天一天地繼續。屯不是等待奇蹟，是在混沌中一根一根把線理清楚，為那個終究會到來的時機準備好自己。' },
+
+  { id:4, title:'那個問題我到現在還在想', gua:'蒙', xiang:'山下出泉蒙，君子以果行育德', type:'success',
+    story:`葉承恩第一次進職場是二十三歲，在一家廣告公司做最基層的執行。他的主管陳怡如在他工作滿一個月的時候找他談話，沒有評估他的工作表現，沒有給任何建議，只問了他一個問題：「你覺得你做的這份工作對這個世界有什麼意義？」
+
+他愣了很久說：「幫客戶賣東西？」她搖搖頭，不是否定，是把問題推回給他：「那對你呢？」他說他想了三天，沒有想出答案。
+
+陳怡如的帶人方式讓很多新人不習慣。他們習慣被告知「應該怎麼做」，她卻總是問「你覺得呢」。有人覺得她不盡責，有人離職了，有人留下來，開始長出自己的思考方式。葉承恩是留下來的那一個。
+
+他後來在廣告業做了二十年，拿過很多獎，帶過很多團隊。他說他帶人的方式完全來自陳怡如：「果行育德，不是給年輕人一個好看的果實，而是讓他們自己去種。種的過程很慢很累，但那棵樹是他們的，不是我的。」
+
+他現在帶的每一個新人，都會在試用期結束的時候收到他的一個問題，每次都不一樣，因為他會根據那個人觀察一個月，找到一個只適合他、會讓他思考很久的問題。`,
+    wisdom:'最好的啟蒙不是給出答案，而是種下一個問題。好的問題會在一個人心裡住很久，久到成為他自己的一部分。領導者最長遠的影響力，往往不是他教了什麼，而是他問了什麼。' },
+
+  { id:5, title:'雨會在它應該來的時候來', gua:'需', xiang:'雲上於天需，君子以飲食宴樂', type:'success',
+    story:`周靜瑜用了六年等一個合夥人。她的公司在生技領域，那個行業需要一種非常稀有的人：同時懂科學研究、懂商業運作、又願意長期投入的人。她知道自己需要這樣一個人，但她也知道這樣的人不能被「找」，只能被等。
+
+她等待的方式是每年參加同一個行業研討會，認識新的人和老的人，維持連結，讓她的公司和她的名字在那個圈子裡慢慢成為一個可信賴的存在。
+
+第四年她認識了一個她覺得「對了」的人，但對方那時候有其他承諾，沒辦法加入。她沒有強求，說：「我在。」第六年那個人來找她了。
+
+等待最難的部分不是時間，是懷疑。在第三年和第四年之間，她有過幾次誘惑：某個看起來「差不多對」的人，某個「可以先用著」的合作方案。她都拒絕了，不是因為傲慢，而是因為她知道「差不多」會讓她在「對的」來臨時沒有位置。
+
+「飲食宴樂，」她說，「我把等待的時間用在把公司做得更好，把自己準備得更充分。雨來的時候，我要確保土壤夠好，讓雨水不會白流。」六年後那個合夥人加入，兩人合作了十四年。她說那六年的等待是公司歷史上最重要的投資。`,
+    wisdom:'等待是一種主動的策略，不是被動的妥協。真正懂得等待的領導者，在時機還沒到的時候不是停下來，而是用那段時間讓自己更值得被機會找到。雨會來，問題是你的土地準備好了嗎？' },
+
+  { id:6, title:'爭訟到底的代價', gua:'訟', xiang:'天與水違行訟，君子以作事謀始', type:'failure',
+    story:`林國棟和他的合夥人吳承志從公司成立的第三年開始爭執，一直爭到第八年。起初是關於市場方向的分歧——企業客戶還是消費端。兩個人都有道理，兩個人也都確信自己才是對的。
+
+他們開始在董事會上對立，在投資人面前互相否決對方的提案，在茶水間低聲說對方的壞話。公司的中層管理者漸漸學會了一件事：靠近其中一個就會得罪另一個，最聰明的選擇是誰都不靠，明哲保身。
+
+那五年公司沒有倒，甚至還在緩慢成長。但所有人都感覺到一種無形的張力，每天都在消耗著組織的能量。開會的時間愈來愈長，決策愈來愈慢，真正重要的問題被一再延後，因為任何重要問題最終都會變成兩個男人的意志對決。
+
+有一位獨立董事曾嘗試調解，問了兩人同一個問題：「你真正在乎的是什麼？」林國棟說：「我要公司走正確的路。」吳承志說：「我要公司走正確的路。」她沉默了很久，說：「你們說的是同一件事，卻用了八年時間讓它成為兩件事。」
+
+第八年，一個競爭對手以極低的價格推出了幾乎相同的產品，市場沒有等待他們做完決定。公司沒有死於失敗，死於內耗。`,
+    wisdom:'爭訟最殘忍的地方，不是讓人輸，而是讓兩個本來都可以贏的人一起輸。真正的勇氣不是爭到底，而是在爭執還沒有成為身份認同之前，先低頭看見彼此真正想要的是同一件事。' },
+
+  { id:7, title:'組織動員的將帥之道', gua:'師', xiang:'地中有水師，君子以容民畜眾', type:'success',
+    story:`黃振華接掌一個有三千名員工的製造集團時，公司文化鬆散，效率低落，各部門如同一盤散沙。
+
+他做的第一件事不是制定新策略，而是走遍每一個車間，記住每一位班組長的名字。「將帥之道在於知人，」他說。
+
+他建立了一個系統：每週一次全公司廣播，他親自講話三分鐘，只說一件事：本週最值得表揚的行為。不談業績，只談人。
+
+漸漸地，員工發現公司的標準不是「完成多少」，而是「怎麼做事」。文化開始改變。兩年後，效率提升四十%，離職率下降一半。有人問他是用了什麼管理工具，他笑著說：「廣播。還有記住名字。」`,
+    wisdom:'組織的力量來自於個體的凝聚。領導者容納人、了解人、信任人，組織才能如大地蘊水，看似平靜，實則無窮。' },
+
+  { id:8, title:'結盟與夥伴關係的經營之道', gua:'比', xiang:'地上有水比，先王以建萬國親諸侯', type:'success',
+    story:`羅惠珍創辦了一個教育科技平台，初期資金有限，卻在三年內串聯了超過五百所學校。她的秘密不是銷售，而是結盟。
+
+「我從來不去賣東西，」她說，「我去找夥伴。」每一次與學校的談話，她都先問：「你們最大的痛點是什麼？」然後說：「我們一起解決。」她不要求對方買單，而是提議共同開發，共享成果。
+
+她的夥伴關係有三個原則：第一，利益透明，不私藏；第二，困難共擔，不推卸；第三，功勞分享，不獨占。
+
+一位長期合作的校長曾對她說：「你是我見過最不像商人的商人。」她說：「那是因為我不是商人，我是夥伴。」`,
+    wisdom:'在資源有限的時代，結盟是最有效的槓桿。但結盟的基礎不是利益計算，而是誠信與共同的使命感。' },
+
+  { id:9, title:'積累與蓄勢的小步策略', gua:'小畜', xiang:'風行天上小畜，君子以懿文德', type:'success',
+    story:`方志強的公司在業界算是小角色，但他有一個堅持十年的習慣：每個月出版一份行業洞察報告，免費分享給客戶。
+
+「這有什麼用？」早期員工不解。「現在沒用，」他說，「十年後再看。」
+
+小畜卦說：「密雲不雨，自我西郊。」烏雲積聚，雨卻還沒落下——積累的時候不要急著要結果。
+
+十年後，那份報告成為業界標準參考，訂閱人數超過十萬。他不需要業務員，客戶主動找上門，因為他們說：「方先生是業界最懂趨勢的人。」
+
+「懿文德，」他解釋，「美化你的學識與品德，這是最長久的品牌。一篇廣告的效期是一週，一份洞察的效期是十年。」他的公司從十人擴張到三百人，全靠這份報告帶來的信任與聲譽。`,
+    wisdom:'真正的積累不是存錢，是積累信任、知識與聲譽。小步的堅持，終將積成無可取代的優勢。' },
+
+  { id:10, title:'踐行承諾的誠信領導', gua:'履', xiang:'上天下澤履，君子以辯上下定民志', type:'success',
+    story:`廖思穎是一家連鎖餐飲集團的執行長，她有一個讓員工又愛又怕的習慣：每週隨機走訪一家門市，不提前通知，親自體驗客戶服務。
+
+不是為了抓人，而是為了踐行她的承諾：「客戶第一」不是口號，是行動。
+
+有一次她走進門市，發現服務員態度敷衍，廚房衛生堪憂。她沒有當場發火，而是點了一份餐，坐下來吃完，留下評價卡，然後才亮明身份，請門市主管出來談話。「我先當客戶，再當老闆，」她解釋，「因為我要先感受問題，再解決問題。」
+
+她的信條是：說到做到。承諾一旦說出口就必須踐行，哪怕只是「明天回覆你」，也要明天回覆。在她的公司，「我盡量」是不被允許的回答，只能說「可以」或「不行」。`,
+    wisdom:'領導力的核心是踐行。每一個兌現的承諾都是信任的磚瓦；每一個食言都是基礎的裂縫。' },
+
+  { id:11, title:'繁榮時期的守成之道', gua:'泰', xiang:'天地交泰，后以財成天地之道', type:'success',
+    story:`陳國輝的公司在連續三年高速成長後進入黃金期：市場份額第一，利潤豐厚，人才濟濟。所有人都在慶祝，只有他開始憂慮。
+
+他把高管團隊叫到會議室，說了一句讓所有人瞠目結舌的話：「從今天起，我們要假設明年會比今年差三十%，然後告訴我，我們能撐過去嗎？」
+
+他在最賺錢的三年裡做了三件「不理性」的事：建立六個月的現金儲備；投資開發下一代產品；大規模培訓中層管理人才。
+
+股東有些不滿：「這麼多錢為什麼不分紅？」「因為繁榮不會永遠，」他說，「但如果我們準備好了，困難也不會永遠。」
+
+果然三年後市場遇到重大調整，競爭對手紛紛裁員，他的公司卻逆勢擴張，吸引了大批優秀人才加入。`,
+    wisdom:'真正的智者在繁榮時最謹慎。享受成果，但更要為下一個冬天備糧。' },
+
+  { id:12, title:'沒能等到否極泰來', gua:'否', xiang:'天地不交否，君子以儉德辟難', type:'failure',
+    story:`范志遠的公司在那個冬天只剩下四十二天的現金。他沒有公告員工，告訴自己等他找到解法再說。他每天進辦公室，臉上帶著一個他練習了很久的表情：從容，甚至略帶自信。
+
+夜裡他一個人坐在辦公室裡打電話，找老朋友借錢，找昔日的投資人，找任何他認為還有可能的管道。有些人說讓我想想，然後再也沒有回音。有些人直接說不行，倒是乾脆。
+
+第三十一天，一個投資人打電話來說可以談。范志遠那晚幾乎沒睡，把所有材料重新整理了一遍。見面那天對方說：「我們很欣賞你們的產品，但現在市場環境不好，我們決定暫緩新投資。如果你們明年上半年還在，再聯絡我們。」
+
+第四十二天他召集了全體員工，說：「我要告訴大家一件事，我本來希望能帶著解決方案來說，但我沒有做到。」說完，會議室安靜了很長時間。有幾個員工哭了，說願意降薪留下來幫他一起撐。但數字不說謊，即使所有人降薪三十%，現金也只能再多撐二十天。公司在第六十天清算。
+
+後來有人問他：「你覺得你哪裡做錯了？」他想了很久說：「我太晚說實話了。如果我在第一天就告訴大家，我們或許還有其他的選擇。我用保護他們的名義，剝奪了他們知情的權利。這是我最後悔的事，不是公司沒撐下去。」`,
+    wisdom:'逆境中「保護」有時候是一種傲慢。領導者獨自承受，看似堅強，卻剝奪了組織共同面對真相的機會。最難的誠實，是在你還沒有答案的時候就說出問題。' },
+
+  { id:13, title:'凝聚人心的共同使命', gua:'同人', xiang:'天與火同人，君子以類族辨物', type:'success',
+    story:`吳佩芬創辦非營利組織的時候，有很多人勸她：「這樣做沒有錢賺，你確定嗎？」「我確定，」她說，「但我不確定的是我能找到多少跟我一樣確定的人。」
+
+她的組織沒有固定薪資，所有人都是在有正職的情況下加入，用業餘時間推動偏鄉教育。很多人以為維持不了多久，結果五年後志工人數超過兩千人。
+
+她找人的方式很特別：她不招募，她分享。她把每一個故事、每一個孩子的改變都誠實地記錄下來，告訴世界。來的人都是因為被故事感動而來，不是因為被說服。
+
+「類族辨物，」她解釋，「分辨哪些人和你是同一類，才能建立真正的共同體。你不需要所有人，你需要對的人。」她說最好的招募文案不是「加入我們改變世界」，而是「這是我們做的事，你願意嗎？」`,
+    wisdom:'偉大的組織不是靠管理建立的，是靠共同使命吸引的。找到同類比管理異類容易得多，也有力得多。' },
+
+  { id:14, title:'豐盛時代的責任領導', gua:'大有', xiang:'火在天上大有，君子以遏惡揚善', type:'success',
+    story:`莊文德在事業最頂峰的時候做了一個讓所有人困惑的決定：宣布公司淨利的五%永遠捐給環境保護基金，而且這不是CSR預算，是正式的憲章條款，董事會無法更改。
+
+「你這是在束縛自己，」投資人說。「不，」他說，「我是在定義自己。」
+
+他的邏輯很清楚：「我能有今天不是只靠我自己的努力。我使用了這個社會的道路、教育、制度、市場。我欠這個社會一些回報。」
+
+這個決定帶來了意外的效果：公司的人才吸引力大幅提升，一批原本在大企業工作的優秀人才因為認同這個理念而加入。他們說：「我想在一家知道自己在做什麼、為什麼而做的公司工作。」`,
+    wisdom:'擁有愈多，責任愈大。真正偉大的領導者，用豐盛來定義自己的使命，而不是自己的享樂。' },
+
+  { id:15, title:'謙遜是最強大的領導力量', gua:'謙', xiang:'地中有山謙，君子以裒多益寡', type:'success',
+    story:`楊芳儀是業界公認最有才華的設計師，獲獎無數，媒體爭相報導。但她有一個習慣讓同行驚訝：每一次作品發表，她一定在致謝詞中詳細列出每一位協作者的貢獻，絕不籠統地說「感謝團隊」。
+
+「你的名字已經夠響亮了，何必？」有人問。「正因為夠響亮，才更要這樣做，」她說。
+
+她的設計公司有一個規定：不管是誰的主意，在討論時都不要說「我的想法是」，而說「有一個想法是」。讓想法本身說話，而不是讓地位說話。
+
+這個規定讓公司氣氛非常特別：最資淺的實習生提出的好點子，和最資深的合夥人的意見受到同等重視。
+
+「謙遜不是把自己變小，」她說，「謙遜是把空間讓出來，讓每個人都能長大。」十年後，她的公司培養出了七位獨當一面的設計總監，全是從她的公司成長起來的。`,
+    wisdom:'謙遜是最難修煉、也最有力量的品格。真正謙遜的領導者，不會因為謙遜而失去影響力，反而會因為謙遜而擁有更大的影響力。' },
+
+  { id:16, title:'喜悅與激勵的領導藝術', gua:'豫', xiang:'雷出地奮豫，先王以作樂崇德', type:'success',
+    story:`鐘明軒接手那家暮氣沉沉的廣告公司時，員工平均年資八年，創意枯竭，士氣低落。前任老闆用的是壓力管理，結果壓出了一群麻木的人。
+
+他上任第一周做了一件事：把所有的KPI報表從會議室牆上撤下來，換上了員工獲獎的作品。
+
+「我來這裡是要讓你們找回你們曾經有的那種興奮，」他說。
+
+他推出了一個「週五下午自由時間」：每週五下午，所有人可以做任何他們認為有創意的事，不需要跟任何人報告，不需要有任何產出。「這不就是在浪費時間？」董事會懷疑。六個月後，公司有三個新服務線，都來自那些「浪費的下午」。
+
+員工說那一年是他們職業生涯中最快樂的時期，也是最有產出的時期。`,
+    wisdom:'激勵的本質不是施壓，而是喚醒內在的熱情。讓人喜悅比讓人恐懼產生更持久、更真實的力量。' },
+
+  { id:17, title:'順勢而為的靈活領導', gua:'隨', xiang:'澤中有雷隨，君子以嚮晦入宴息', type:'success',
+    story:`林保羅的科技公司在智慧型手機浪潮來臨時，原本是一家PC週邊設備廠商。他看到了趨勢，做了一個艱難的決定：放棄最賺錢的主力產品線，全面轉型。
+
+員工嘩然，客戶不解，連他自己的父親，也就是公司創辦人，也打電話來問他是不是瘋了。「爸，趨勢不等人，」他說，「我們不是在放棄過去，我們是在選擇未來。」
+
+轉型的過程艱難無比，有一整年公司幾乎沒有收入。但他從未動搖，因為他做過深入的市場研究，他相信自己讀懂了方向。三年後，公司成為智慧型手機配件領域的領先廠商，市值是轉型前的十倍。`,
+    wisdom:'最難的領導決策，往往是放棄已有的成功去追求尚未確定的未來。但隨順時代，是領導者最重要的課題。' },
+
+  { id:18, title:'革舊布新的改革領導力', gua:'蠱', xiang:'山下有風蠱，君子以振民育德', type:'success',
+    story:`謝玉蘭臨危受命接任了一家百年老店的執行長。這家企業曾是行業翹楚，但二十年的守舊讓它積弊叢生：科層體制僵化，裙帶關係複雜，創新完全停滯。
+
+她做了一件讓所有舊員工膽戰心驚的事：把公司所有的「不成文規定」整理成清單，公開在內部網路上，然後一一問：「這個規定存在的理由是什麼？」很多規定根本沒有人記得理由，只是「一直以來就是這樣」。
+
+她的改革策略是「振民育德」：不是清算過去，而是喚醒組織本有的活力，重新培育核心價值。她保留了企業最珍貴的部分：工匠精神、客戶關係、品牌信譽。她革除的是阻礙這些價值發揮的制度與心態。
+
+兩年後，這家百年老店重新成為行業話題。不是因為它變得陌生，而是因為它找回了自己本來的樣子。`,
+    wisdom:'改革不是破壞，是修復。真正的改革者能分辨什麼是積弊，什麼是傳承；清除前者，守護後者。' },
+
+  { id:19, title:'親臨一線的走動式領導', gua:'臨', xiang:'澤上有地臨，君子以教思無窮', type:'success',
+    story:`吳志明是一家有五千名員工的食品集團董事長。他有一個鐵則，二十年從未改變：每個月他必須親自下工廠、下門市、下倉庫，不事先通知，不帶助理，不喝任何人準備的茶。
+
+「報表告訴我數字，」他說，「親臨告訴我真相。數字永遠是滯後的，真相在現場。」
+
+他在工廠看到工人午餐只有兩道菜，回去後增加了伙食預算。他在門市看到店員因為複雜的系統流程而效率低落，回去後成立了流程改善小組。
+
+最讓他驕傲的一次是在一個鄉下倉庫，一位資歷最淺的員工指出了一個包裝流程的浪費，那個建議最後幫公司節省了每年三百萬的成本。
+
+「我去的意義不只是我看到了什麼，」他說，「更重要的是員工知道我會去，所以他們時時刻刻都認真。臨是一種無聲的要求。」`,
+    wisdom:'領導者離現場愈近，決策愈準確；離現場愈遠，感知愈遲鈍。親臨是最直接也最有效的管理工具。' },
+
+  { id:20, title:'深度觀察的策略眼光', gua:'觀', xiang:'風行地上觀，先王以省方觀民設教', type:'success',
+    story:`孫怡君在業界以「最能看懂市場」著稱，每次她預測的趨勢往往在兩年後得到印證。答案其實很樸實：她每個月花一周時間只做一件事：觀察。
+
+她去競爭對手的門市坐一個下午，觀察客戶如何選擇、如何猶豫、如何離開。她去最邊緣的小市場，觀察當地人的生活方式。她讀大量與自己行業無關的書，因為她說：「趨勢不是從行業內部長出來的，是從人類的需求長出來的。」
+
+她的觀察有三個層次：第一層看現象；第二層看現象背後的行為；第三層看行為背後的需求。大多數人停在第一層，她習慣挖到第三層。`,
+    wisdom:'策略的起點是觀察。看得深才能想得遠；想得遠才能走得穩。' },
+
+  { id:21, title:'公正執法的領導底線', gua:'噬嗑', xiang:'雷電噬嗑，先王以明罰敕法', type:'success',
+    story:`周國強接任法務長時，公司有一個「潛規則」：業績好的業務員就算有些違規行為也會被默許。「大家都這樣做，」前任說。
+
+周國強第一個月就遇到了考驗：公司最頂尖的業務員被查出向客戶提供虛假資料。董事長找周國強談：「能不能換一個方式處理？」周國強沉默了很長時間，然後說：「如果我們不處理，我就辭職。」
+
+他頂住壓力，按程序處置了那位業務員，並在全公司宣布了原因和決定，一字不差。
+
+結果令所有人意外：其他業務員非但沒有消極抵制，反而士氣提升了。有人說：「終於知道什麼是底線了，反而更安心。」公司的合規文化從那一刻開始真正建立。`,
+    wisdom:'公正執法看似嚴苛，實則是給組織最大的保護。對違規行為的容忍，是對守規者最大的不公平。' },
+
+  { id:22, title:'品牌與文化的美學領導', gua:'賁', xiang:'山下有火賁，君子以明庶政', type:'success',
+    story:`李美玉把一家普通的本土茶葉公司打造成了國際知名品牌。她做的不是改變產品，而是改變說故事的方式。
+
+「我們的茶不是最好的，」她坦承，「但我們的故事是最真實的。」她把每一片茶葉背後的農家、山林、季節都記錄下來，讓消費者看見茶葉的誕生過程。包裝設計由國際設計師操刀，卻保留了台灣本土的美學元素。
+
+她說：「賁是裝飾，不是謊言。好的品牌設計是讓真實更清楚地被看見，而不是用美麗掩蓋真相。」
+
+她最自豪的不是設計獲獎，而是有消費者說：「買了你們的茶，不是因為包裝好看，是因為我相信你們說的是真的。」`,
+    wisdom:'品牌是組織靈魂的外在表現。好的品牌讓真實更美麗，壞的品牌讓謊言暫時好看。前者持久，後者脆弱。' },
+
+  { id:23, title:'剝落而沒有留下種子', gua:'剝', xiang:'山附於地剝，上以厚下安宅', type:'failure',
+    story:`莊惠芬在那三年裡幾乎每個月都在做同一件事：決定哪些人要走。
+
+第一次裁員十五個人，她一個一個親自談，說清楚原因，說清楚補償，說了很多抱歉。談完之後她在廁所裡哭了很久，然後洗臉出來繼續上班。第二次裁員二十二個人，她已經知道哭沒有用，就沒有哭。她更有效率了，談話時間縮短了，話更簡潔了，抱歉說得更少了。第三次裁員十八個人。她注意到一件事：她在談話前不再像以前那樣提前一晚失眠了。
+
+她不知道這代表她變得更強了，還是什麼東西在她身體裡死掉了。
+
+公司確實沒有倒。核心業務確實還在。但有一天，助理在年終回顧會上展示了一張數據：員工平均在職年資從五點二年降到了一點三年。留下來的人大多數是沒有其他選擇的人，或者是不確定自己還想不想去別的地方的人。
+
+那三年，她做了所有「正確」的事：縮減規模、聚焦核心、保存現金、謹慎前行。從財務報表上看，她是一個稱職的管理者。但有一天她問了自己一個問題：「如果公司活下去了，但裡面沒有任何人再相信這個地方是值得留下來的，那算是成功嗎？」她沒有答案。`,
+    wisdom:'有一種失敗不是公司倒閉，而是公司還在，但裡面的靈魂已經走了。保存財務上的果實，卻剝落了文化與人心，是剝卦最幽微也最難察覺的凶險。領導者要問的不只是「公司能不能活」，還有「活下去的值不值得」。' },
+
+  { id:24, title:'回歸初心的領導復甦', gua:'復', xiang:'雷在地中復，先王以至日閉關', type:'success',
+    story:`方玉琳的公司在經歷了三年的慘敗後幾乎從業界消失，但她沒有放棄。她做了一個決定：回到起點。
+
+她關閉了所有的辦公室，遣散了大部分員工，只留下最初和她一起創業的五個人，回到了最初的那個小倉庫，重新思考：「我們最初為什麼創辦這家公司？」
+
+他們花了一個月重新梳理了公司的使命、核心能力和目標客戶。很多她們原來做的事都是因為機會來了就抓，而不是因為她們真的擅長。
+
+「失敗教會我的，」她說，「是認識自己的邊界。我以為邊界是局限，但其實邊界是力量的來源。」從零重建的公司第一年只專注一件事：把一個產品做到最好。三年後，這家重生的公司在一個細分市場成為無可爭議的第一名。`,
+    wisdom:'最深的失敗，往往是最好的老師。回到初心，找回本質，這是所有偉大復興的起點。' },
+
+  { id:25, title:'真誠無為的純粹領導', gua:'無妄', xiang:'天下雷行物與無妄，先王以茂對時育萬物', type:'success',
+    story:`柯仁志的公司有個聲譽：他們永遠不誇大。在一個充斥著行銷話術的行業裡，他們的產品說明書是最短的，廣告是最樸素的，連新聞稿都只說事實，沒有形容詞。
+
+「你們的行銷太保守了，」顧問說。「我們沒有在行銷，我們在說真話，」柯仁志說。
+
+他的公司有一個規定：任何對外的文字都要能在法庭上被每一個字追究。不是因為害怕官司，而是因為這個標準能確保他們說的每一個字都是真的。
+
+結果是意外的：在一個客戶普遍不信任廣告的時代，他們的口碑反而成了最有力的行銷。客戶說：「他們說什麼就是什麼，我願意付溢價。」`,
+    wisdom:'真誠是最稀缺也最持久的競爭優勢。在一個人人都在表演的時代，真實本身就是差異化。' },
+
+  { id:26, title:'知識積累的領導底蘊', gua:'大畜', xiang:'天在山中大畜，君子以多識前言往行', type:'success',
+    story:`黃雅婷是業界最受尊敬的策略顧問之一，她的建議往往讓客戶震驚：精確、有遠見、切中要害。她的秘密是：她讀歷史。
+
+每天早晨，在任何會議或電話之前，她用一小時閱讀：不是商業書，不是管理學，而是歷史、哲學、傳記。她書架上排滿了各個朝代的興衰史、各個企業的成敗紀錄。
+
+「商業的問題一萬年來都一樣，」她說，「只是換了不同的包裝。」
+
+她建議她的所有客戶：每位高管每年至少讀三本歷史書。「不是為了找答案，而是為了學會問正確的問題。知道歷史，你就不會被任何所謂的「前所未有」嚇到，因為其實大多數問題都有人面對過、解決過。」`,
+    wisdom:'最深的積累不是財富，不是人脈，而是智慧。廣讀歷史，是讓自己站在無數前人肩膀上思考的方式。' },
+
+  { id:27, title:'滋養組織的飲食之道', gua:'頤', xiang:'山下有雷頤，君子以慎言語節飲食', type:'success',
+    story:`魏宏明是一家高壓科技公司的CEO，以高強度、快步調著稱，但也以人才燃盡著稱：每隔一兩年就有一批精英離職，說已經「燃盡了」。
+
+他在一次深夜反省中想起了頤卦。「頤，」他想，「是滋養，不是消耗。我一直在消耗我的人，卻從沒想過如何滋養他們。」
+
+他做了幾個改變：明確規定每日工作時間上限；每位員工每年有一周「深度學習假」，可以去學任何他們感興趣的事，公司支付費用；他自己開始每天六點離開辦公室，以身作則。
+
+兩年後，公司的人才保留率大幅提升，更重要的是員工的創造力和熱情回來了。因為他們有空間被滋養，而不只是被消耗。`,
+    wisdom:'組織的可持續性取決於它如何滋養它的人。消耗太快資源枯竭；滋養得好力量長久。' },
+
+  { id:28, title:'過剛則折', gua:'大過', xiang:'澤滅木大過，君子以獨立不懼', type:'failure',
+    story:`孟志豪在業界有個外號：鋼鐵人。他的確是那種讓人敬畏的領導者：決策快，執行狠，不接受藉口，不容許失敗。他的公司連續八年業績成長，本人三次上了財經雜誌封面。他說過一句被廣泛引用的話：「我用結果說話，其他的都是廢話。」
+
+問題是他真的只聽結果說話。當市場開始出現警訊，他的銷售主管曾在月度會議上試圖提出這些訊號。孟志豪打斷了他：「數字還沒出問題，你在說什麼？數字出問題了再來跟我說。」
+
+那之後沒有人再在月度會議上說任何不好的事情。報告變得愈來愈漂亮，因為大家都知道帶壞消息進去要付出的代價太高。孟志豪以為沉默代表一切正常，其實沉默代表沒有人再敢說話。
+
+那一年市場轉向的速度比所有人預期的都快。當數字真的出了問題，已經太晚了。
+
+孟志豪後來說：「我以為強硬是優點。其實強硬是我最貴的代價。我把組織訓練成只報好消息，等於把自己的眼睛矇起來，然後全速前進。」`,
+    wisdom:'獨立不懼是美德，但若獨立變成孤立，不懼變成不聽，棟樑的剛強就成了折斷的理由。最強的領導者不是從不彎曲的人，而是懂得在彎曲中感知重量、及時卸載的人。' },
+
+  { id:29, title:'第六次他沒有撐過去', gua:'坎', xiang:'水洊至習坎，君子以常德行習教事', type:'process',
+    story:`葉明亮一共遭遇了六次幾乎致命的危機。前五次他都撐過去了：核心技術被抄走，他重新開發；合夥人出走，他獨自支撐；資金鏈斷裂，他向家人借錢；監管政策突變，他轉型方向；主力產品被取代，他重新定義市場。每一次他都說同一句話：「再撐一下。」
+
+第六次來的時候，他已經五十一歲。那一次是市場整體性的崩潰，不是他做錯了什麼，是整個行業同時出問題。他告訴自己，四個月夠了，一定有機會。但他比以前疲了，他自己知道。那種疲不是身體的，是某種更深的東西。
+
+他有時候會想：如果這一次真的沒撐過去，那五次的努力算什麼？他開始想這個問題，就代表他已經和以前不同了。以前他從不這樣想，以前他只看下一步，不往後看。
+
+他最終沒有找到第六次的解法。公司在第四個月底完成了清算。手續辦完那天，他去了一家以前常去的麵店，點了一碗乾麵，坐在角落裡吃完，付錢走出去。
+
+他後來沒有再創業，去了一家顧問公司幫助其他還在掙扎的創業者。他有一次對一個陷入第三次危機的年輕創業者說：「我不知道你能不能撐過去。我只知道你要在每一次嘗試裡保留你自己。撐過去是一種成功，但把自己撐空了，也是一種失敗。」`,
+    wisdom:'韌性不是無限的資源，是需要被珍視和補充的能量。重重險境中的真正功課，不只是如何撐過去，也包括知道自己在哪裡，以及在疲憊中仍然誠實地面對自己。有些故事沒有第五幕；那不代表前四幕是錯的。' },
+
+  { id:30, title:'以光明照亮組織的願景領導', gua:'離', xiang:'明兩作離，大人以繼明照四方', type:'success',
+    story:`謝佩蓉在業界被稱為「點燈者」，她有一種能力：讓每個人都看到自己的可能性。她的管理哲學核心只有一個字：「見」。
+
+她說大多數領導者看人，看的是績效、是表現、是可利用的地方。她看的是：這個人身上有什麼光，是他自己還沒看見的？
+
+每一次與員工的一對一談話，她都會說一件具體的事：「我在你身上看到了一個別人沒注意到的優點，那就是……」然後詳細描述。
+
+「我的工作，」她說，「不是我自己很亮。我的工作是讓我點亮的每一個人都去點亮別人。」
+
+她離開一家公司時，留下了十二位部門主管，每一位都有她當初「看見」他們的痕跡。其中五位後來成了別家公司的執行長。`,
+    wisdom:'願景領導的核心是看見他人的潛力，然後用你的光點燃他們自己的火焰。' },
+
+  { id:31, title:'感通人心的情感領導', gua:'咸', xiang:'山上有澤咸，君子以虛受人', type:'success',
+    story:`林建宏是一位技術出身的CEO，他的弱點眾所周知：不善於表達情感，開會時面無表情，員工完成重要任務後他只說「好，繼續」。
+
+有一天他最信任的設計總監找他談話：「我要離職了。」他問：「為什麼？薪水？」「不是，」設計總監說，「是因為我不知道你是否在乎我做的事。」那句話讓林建宏沉默了很長時間。
+
+他開始學習——不是表演情感，而是真實地表達感受。他開始在會議結束後專門說一句話：「你剛才提的那一點我覺得很有洞見，因為……」具體、真實、有內容。
+
+這很難，他做得很笨拙，有時候說出來的話很奇怪。但員工感受到了：他在嘗試。
+
+設計總監留下來了，說：「我看到你在改變，這讓我知道你在意。」`,
+    wisdom:'人心的感通不需要完美的表達，需要的是真實的用心。領導者願意脆弱，才能真正觸動人心。' },
+
+  { id:32, title:'恆久堅持的長期主義', gua:'恆', xiang:'雷風恆，君子以立不易方', type:'success',
+    story:`施文雄創辦了一家企業，最讓外界印象深刻的不是他的成功，而是他的「無聊」。他的策略十年沒有改變：聚焦一個細分市場，把品質做到極致，讓客戶一用就回不去。
+
+「你難道不想多角化、擴大市場嗎？」媒體問他。「想，」他說，「但我更想成為一件事的最好。如果我連一件事都做不到最好，多角化只是多幾件做不好的事。」
+
+他在公司最艱難的時候依然保持這個原則。有投資人帶著大額資金來說：「你進入這個領域，我投資你。」他拒絕了，說：「那不是我們的強項。」
+
+二十年後，他的公司在那個細分市場的市佔率超過六十%，沒有人能撼動他。「恆，」他說，「不是頑固，是誠信。我對我的使命誠信，對我的客戶誠信，對我的方向誠信。這種誠信需要時間才能看見價值。」`,
+    wisdom:'長期主義是最難堅持，也最終勝利的策略。在一個誘惑無窮的世界裡，忠於自己的方向，是最強大的競爭力。' },
+
+  { id:33, title:'戰略撤退的領導智慧', gua:'遯', xiang:'天下有山遯，君子以遠小人', type:'success',
+    story:`余慧玲在業界打拼二十年，最讓她自豪的決策不是哪一次衝鋒，而是一次撤退。
+
+那年，一個競爭對手以低價策略在她的核心市場大肆搶佔。很多人說她應該反擊，降價競爭，甚至更激進地擴張。她做了相反的決定：主動退出那個市場，把資源轉向利潤率更高的高端客群。
+
+「你就這樣讓他們拿走市場？」朋友問。「不，」她說，「我讓他們拿走那個我本來就不應該執著的市場，然後去耕耘那個更適合我的市場。」
+
+兩年後，那個低價競爭者把市場殺到幾乎沒有利潤，然後自己也撐不住了。而她在高端市場建立了牢固的品牌壁壘。
+
+「退不是失敗，是戰略，」她說，「知道哪些戰不必打，哪些山頭不值得守，是最高級的戰略思維。」`,
+    wisdom:'真正的勇氣有時候表現在知道何時退讓。戰略撤退，為的是在更好的位置發動更有力的進攻。' },
+
+  { id:34, title:'強盛時代的自律領導', gua:'大壯', xiang:'雷在天上大壯，君子以非禮弗履', type:'success',
+    story:`劉明哲的公司在市場最旺盛的時期，擁有業界最強的技術、最多的資金、最大的市場份額。所有人都說：「你現在可以做任何事。」這句話讓他最警惕。
+
+「非禮弗履，」他貼在辦公桌上，「不符合規範的事，絕對不去做。越是強大，越是要有所不為。」
+
+在最強盛的時期，有人來找他：用市場地位強迫供應商接受不合理條款；低價掠奪對手客戶；以財力影響媒體輿論。他一一拒絕。「我可以做，」他說，「但我不應該做。強大給了我選擇的自由，我選擇以正道使用這個自由。」
+
+多年後，有後進的競爭者以不正當手段搶奪市場，然後被整個生態系的合作夥伴拋棄。他的公司因為多年來的正道行事，反而在危機中獲得了整個供應鏈的支持。`,
+    wisdom:'強大不是做任何事的許可證，而是更大責任的開始。越強大越需要自律；越自律才能越持久強大。' },
+
+  { id:35, title:'晉升與成長的光明之道', gua:'晉', xiang:'明出地上晉，君子以自昭明德', type:'success',
+    story:`洪雅文從基層員工做起，用了十八年成為一家集團的總裁。她的晉升路與她的名字一樣：文雅而有序。每一個階段，她從不急於表現，而是深耕當下的職責。
+
+晉升路上的每一個關鍵時刻，都有人試圖走捷徑，告訴她怎麼「管理上司」、怎麼「搶功勞」。她從不做這些事，不是因為她不知道，而是因為她覺得那些手段換來的不是真正的晉升，而是虛假的位置。
+
+「自昭明德，」她解釋，「讓自己的品德自己發光，不需要刻意展示，不需要打壓別人。光明本身就會讓人看見。」
+
+到了總裁位置，她最有名的做法是：功勞往下分，責任往自己攬。「我的位置是光源，但光不是為了讓我更亮，是為了讓所有人都能看清路。」`,
+    wisdom:'真正的晉升從來不是爬上去，而是在每個位置都發光，然後自然被更高的位置需要。' },
+
+  { id:36, title:'逆境中韜光養晦的智慧', gua:'明夷', xiang:'明入地中明夷，君子以蒞眾用晦而明', type:'success',
+    story:`周錦輝在新東家上任的第一天就知道自己進入了一個充滿政治鬥爭的環境。前任被架空出局，同儕勾心鬥角，上司疑心重重。
+
+很多人說：「你要趕快建立自己的勢力。」他沒有，他選擇了明夷之道。
+
+「用晦而明，」他說，「在黑暗的環境裡，越是顯眼越危險。我要讓別人低估我，然後在角落裡做真正重要的事。」
+
+他的策略是：在表面的事務上低調退讓，讓別人爭鋒；在真正重要的業務問題上，默默推進，積累成果。
+
+六個月後，他的部門成為集團業績最好的部門。那時候他再開口說話，分量已經完全不同。上司說：「我以為你只是個老實人。」他笑了笑，沒有回答。`,
+    wisdom:'在黑暗的環境中，真正的智慧往往是先隱藏光芒，讓成果說話，而不是讓聲音先行。' },
+
+  { id:37, title:'建立組織家文化的凝聚力', gua:'家人', xiang:'風自火出家人，君子以言有物而行有恆', type:'success',
+    story:`鄧惠君創辦的設計公司，業界最常聽到的評價不是「設計很好」，而是「那裡的人感情很好」。她的公司流動率業界最低，但不是因為薪資最高，而是因為員工說：「那裡感覺像家。」
+
+「家，」她說，「不是舒適，是安全感。知道有人在乎你，知道你犯錯了不會被丟棄，知道這裡有你真正的位置。」
+
+她建立了幾個看似小卻深刻影響文化的習慣：每個人生日當天下午四點可以提早下班；有人生病，同事自發輪流送餐；年底尾牙，她親自給每個人寫一封信，說一件這一年他們讓她印象深刻的具體事，不是套話。
+
+有員工說那封信他保存了十年。「家文化不是靠制度建立的，」她說，「是靠一個又一個具體的小動作積累起來的。每一次你記得員工是個人而不只是資源，家的感覺就多一分。」`,
+    wisdom:'組織如家，凝聚在真實的關懷中。讓每一個人感覺被記得、被需要、被珍視，是最有力的文化建設。' },
+
+  { id:38, title:'管理差異與多元的領導藝術', gua:'睽', xiang:'上火下澤睽，君子以同而異', type:'success',
+    story:`謝世明接任一家跨國公司的亞太區總裁，手下有十二個國家的主管，文化背景、工作方式、溝通風格截然不同。前任總裁試圖統一風格，把所有人都「美國化」，結果引發強烈反彈，五個關鍵市場的績效下滑。
+
+謝世明換了一個思路。「同而異，」他說，「我要找的是讓所有人都能接受的共同目標，但達成目標的方式，讓每個人用自己最自然的方式。」
+
+他為十二個市場制定了一個共同的三年目標，然後告訴每位主管：「你怎麼達到這個目標，我不管。我只在乎你是否誠信地告訴我問題在哪裡。」
+
+兩年後，十二個市場全部超越目標，方式各異，但結果相同。「最好的多元是讓多元創造結果，而不是為了多元而多元，」他說。`,
+    wisdom:'管理差異的核心不是消除差異，而是讓差異為同一個目標服務。多元是力量的來源，前提是有共同的方向。' },
+
+  { id:39, title:'她一直在反身卻找不到方向', gua:'蹇', xiang:'山上有水蹇，君子以反身修德', type:'failure',
+    story:`徐若蘭在那個市場待了七年，沒有一年是順的。她不是不努力，是業界最勤奮的管理者之一。她讀了所有關於那個市場的書，拜訪了所有能拜訪的關鍵人物，調整了不下十二次的進入策略。每一次遇到阻礙，她都認真地問自己：「問題出在我身上嗎？」
+
+但有一件事她始終沒有做到：承認這個市場本來就不適合她的公司。
+
+她找過顧問，但她找的顧問都是在那個市場做得成功的人。他們告訴她要更耐心，要更在地化，要更靈活。她都照做了。她沒有找的，是一個願意告訴她「算了，這條路不適合你」的人。不是因為那樣的人不存在，而是因為她其實不想聽到這個答案。她太投入了，七年、大量的資源、她個人的聲譽——所有這些讓她無法接受「也許這件事本身就是錯的」這個可能性。
+
+每一次反身，她問的問題都是：「我哪裡做得不夠好？」她從來沒有問過：「我是不是在做一件錯的事？」
+
+七年後，公司撤出那個市場。她在撤退後的覆盤會議上說：「反身修德的意思，有時候是找到一個更根本的真相：眼前的阻礙不是要克服的挑戰，而是要聆聽的訊號。最困難的反身，是承認錯的不是你的方式，而是你的方向。」`,
+    wisdom:'反身修德不只是找到缺點加以改正，有時候是找到一個更根本的真相：眼前的阻礙不是要克服的挑戰，而是要聆聽的訊號。最困難的反身，是承認錯的不是你的方式，而是你的方向。' },
+
+  { id:40, title:'化解危機後的寬容重建', gua:'解', xiang:'雷雨作解，君子以赦過宥罪', type:'success',
+    story:`危機結束後，許多領導者的第一反應是：追究責任。魏仕傑的第一反應是：修復關係。
+
+他的公司在一次重大的產品瑕疵事件後，公開道歉，賠償客戶，更換了相關管理人員。危機處理得很好，但危機後的公司氣氛卻很奇怪：每個人都怕被追究，不敢說真話，不敢承擔風險。
+
+「我們殺了一個問題，卻殺死了整個文化，」他觀察到。
+
+他召開了一次全公司大會，說了一句讓所有人震驚的話：「這一次的事，責任我來負。我要告訴大家：在我的公司，犯錯不是罪，隱瞞才是。從今天起，任何人發現問題，第一個告訴我的，我保護他。」
+
+那句話打開了一個被恐懼關閉的閘門。在接下來的三個月裡，員工主動提出的潛在問題，比過去三年還多。`,
+    wisdom:'危機過後，最重要的事不是追責，而是修復信任。寬容不是軟弱，而是重建安全感的必要手段。' },
+
+  { id:41, title:'減法管理的精簡領導哲學', gua:'損', xiang:'山下有澤損，君子以懲忿窒欲', type:'success',
+    story:`陳彥廷接手一個快速成長的團隊，發現他們掉入了「增加即進步」的陷阱：每個月增加新功能，每個季度增加新服務，每半年增加新部門。表面上欣欣向榮，實際上資源分散，每件事都做得馬馬虎虎。
+
+他做了一件事讓所有人不安：「如果我們要砍掉一半的服務，保留最重要的一半，你們會保留什麼？」
+
+「這不是我們要做的事，」有人抗議。「這是我們必須思考的問題，」他說，「如果你沒辦法捨棄，你就無法真正選擇。」
+
+「懲忿窒慾，」他解釋，「對組織來說，最難控制的慾望，是做更多事的慾望。做少而精，需要比做多更大的勇氣。」
+
+他最終保留了三個核心服務，把所有資源集中於此。一年後，三個服務都做到了業界最好。`,
+    wisdom:'減法比加法更難，也更有力量。真正的精簡不是節省資源，而是找到最重要的事，然後把全部力量放在那裡。' },
+
+  { id:42, title:'持續成長的學習型領導', gua:'益', xiang:'風雷益，君子以見善則遷有過則改', type:'success',
+    story:`梁秀蘭是業界公認最能持續進步的領導者，她在五十歲時還在參加各種密集培訓課程，被員工打趣說：「老闆比我們更勤於學習。」
+
+她的解釋很簡單：「見善則遷，有過則改。我每天都在找我做錯了什麼，找別人做對了什麼。」
+
+她有一個習慣：每次與員工的會議結束後，她都問一個問題：「這次會議，我有沒有讓你感到被打壓或被忽視？」漸漸地，有人開始說：「其實當你說『這個想法不夠成熟』的時候，我感覺……」她從來不辯解，只說：「謝謝你告訴我，我下次會注意。」
+
+「最快的進步，」她說，「是讓自己的錯誤立刻被看見，然後立刻修正。不要讓錯誤沉積。」`,
+    wisdom:'最強大的領導者是最願意學習、最能接受回饋的人。見善則遷，有過則改，是一句簡單的話，卻需要終身實踐。' },
+
+  { id:43, title:'決斷時刻的果敢領導', gua:'夬', xiang:'澤上於天夬，君子以施祿及下居德則忌', type:'success',
+    story:`丁志明的公司有一個持續多年的隱患：一位老員工，資歷深厚，人脈廣，但長期以各種方式阻撓改革，散布負面情緒，讓新人一批批離去。每一任管理者都知道這個問題，卻沒有人敢動他，因為他背後的關係網絡太複雜。
+
+丁志明上任後，用了三個月觀察、蒐集證據、了解情況。然後在一個普通的週二，他在全體管理會議上，清楚宣布了處置決定並說明理由。沒有任何人知道這個決定，提前透露給任何人。就這樣，乾淨利落。
+
+那之後，公司的氣氛出奇地輕鬆，很多人說：「我早就等這一天了。」`,
+    wisdom:'有些決定，拖延就是傷害。真正的果敢，是在恰當的時機、以正當的方式，做出清晰的決斷。' },
+
+  { id:44, title:'她看見了但選擇不相信', gua:'姤', xiang:'天下有風姤，后以施命誥四方', type:'failure',
+    story:`朱曉穎是那家連鎖餐飲集團的營運長，工作十六年，有非常好的直覺。她的直覺在那一年確實告訴了她有些事不對。
+
+她的食材供應商，一家合作了九年的廠商，開始出現一些微小的異常：交貨時間偶爾晚了幾個小時，品質檢驗報告有兩次資料略有出入，業務代表換了人，新的業務代表回訊息的速度比以前慢。每一件事單獨看都在合理範圍內。
+
+朱曉穎注意到了這些，在一個週一早上的會議中，她提出了這個觀察。財務長說：「他們和我們合作九年了，應該沒問題。」採購主管說：「我上個月和他們的總經理吃過飯，一切正常。」朱曉穎說：「好，那我們繼續觀察。」然後她沒有再追這件事。
+
+六個月後，那家供應商財務崩潰，突然停止供應。集團旗下有十三家門市在那個週末因為食材短缺被迫暫停營業。
+
+事後調查發現，那家供應商的財務問題從一年前就開始了。那些異常訊號不是偶然，是在財務壓力下系統性出現的。
+
+朱曉穎說那件事給她最深的教訓：「當你的直覺和別人的安慰話同時出現的時候，不要讓安慰話贏。直覺說有問題，就去查，就去確認。那不是製造恐慌，那是負責任。她最後悔的不是沒有看見，是看見了，沒有說到底。」`,
+    wisdom:'最危險的危機預防失敗，不是視而不見，而是見而不信。當組織的環境讓人覺得「說出不確定的擔憂是弱點」，真正的風險訊號就會一次次被「應該沒問題」這句話掩蓋。' },
+
+  { id:45, title:'聚合人心的凝聚力領導', gua:'萃', xiang:'澤上於地萃，君子以除戎器戒不虞', type:'success',
+    story:`范玉蓮的非營利組織在一年內成功動員了超過一萬名志工，完成了原本需要十年才能完成的社區改造計劃。
+
+「你是怎麼聚集這麼多人的？」同行問她。「不是我聚集他們，」她說，「是使命聚集了他們。我只是讓使命被看見。」
+
+她的聚集策略有三層：第一層，清晰的使命故事，讓每個人都能在三十秒內明白這件事為什麼重要；第二層，低門檻的第一步，讓任何人都可以從「幫一個小忙」開始；第三層，見證改變，讓每位志工都能看到自己的行動帶來的具體改變。
+
+「被需要是人最強大的動力，」她說，「組織最大的資產，不是錢，不是技術，是那一群相信同一件事的人。」`,
+    wisdom:'凝聚力不是管理出來的，是使命召喚出來的。讓每個人感受到自己是這個故事不可或缺的一部分，才是真正的聚集。' },
+
+  { id:46, title:'循序漸進的晉升之道', gua:'升', xiang:'地中生木升，君子以順德積小以高大', type:'success',
+    story:`劉宗翰的職業生涯沒有任何一次大的跳躍，每一步都是小而確實的。剛畢業時，他在一家小公司從基層做起，做了五年，把那個基層工作做到無人能挑剔，然後才往上走。每升一個台階，他都花時間確認自己在這個台階已經站穩，才往下一個台階走。
+
+「你這樣多慢，」同學說。「慢？」他說，「我只是確保每一步都踩實了。」
+
+他有一個理論：「你能爬多高，取決於你的根有多深。很多人爬得很快，但根不深，一有大風就倒。我要確保根夠深，再往上。」
+
+五十歲時，他成了一個集團的掌舵人。有人說他運氣好，他說：「我只是從沒跳過任何一個步驟。每一步我都真的走了。」`,
+    wisdom:'最持久的晉升，是每個階段都做到最好的那種晉升。欲速則不達，積小成大，才是不被推翻的高度。' },
+
+  { id:47, title:'困是什麼感覺', gua:'困', xiang:'澤無水困，君子以致命遂志', type:'process',
+    story:`沒有人說過困是什麼感覺。困的感覺不像電影裡演的那樣，電影裡的困境有音樂，有鏡頭，有一個明確的轉折點。真實的困是一種噪音：很多事情同時不對，沒有一件有清楚的答案，你不知道該先處理哪一個，也不確定你的判斷是否正確。
+
+陳思妤的公司陷入困境的那十八個月，是她人生中最漫長的一段時間。不是因為一直都在最糟糕的狀態，而是因為它不停地起伏。有時候一個客戶簽了合約，她覺得好像快熬過去了；然後一個供應商出問題，她又跌回去。她描述那段時間像是「在水裡浮沉，永遠不知道下一口氣在哪裡」。
+
+她後來說，困最難的部分，不是外部的問題，是你對自己的懷疑。「凌晨兩點，所有的問題解決不了的時候，你會開始懷疑：也許不是環境的問題，也許是我本來就不適合做這件事。也許我當初的判斷就是錯的。」
+
+那十八個月裡，她做了一件事，是她後來回想起來最重要的事：她每天晚上用五分鐘，寫下一件當天做到的事。不管多小，哪怕只是「今天準時回覆了一封一直在拖的郵件」。她說那不是什麼成功學的方法，她只是需要一個錨。
+
+十八個月後，公司走出了困境。不是因為什麼戲劇性的轉折，而是很多小事情慢慢累積，慢慢往前移動，然後有一天你抬頭看，發現那個窟窿已經填上了一大半。她說她不記得是哪一天開始好轉的，但她記得那五分鐘。每一天的那五分鐘。`,
+    wisdom:'困的真實是它沒有清晰的輪廓。領導者在困境中最需要的不是宏大的意志力宣言，是一個每天能抓住的小錨：一件具體的事，讓你知道你還在動，還在這裡，還沒有停下來。困是過程，不是終點；而過程需要的不是英雄主義，是一種日常的、樸素的、有時候笨拙的堅持。' },
+
+  { id:48, title:'組織根基的深井領導', gua:'井', xiang:'木上有水井，君子以勞民勸相', type:'success', story:`陳明輝接任的是一個「井壞了」的組織：人才制度破損，知識沒有傳承，每次有人離職就帶走一塊拼圖，讓後來者重新摸索。他的第一年幾乎沒有做任何業務決策。他把所有精力放在一件事上：建井。他制定了知識管理系統，讓每位員工的工作成果都能沉澱為組織知識；他建立了師徒制，讓經驗的傳承變成系統；他設計了標準化作業流程，讓任何新人進來都能在最短時間內找到自己的位置。兩年後他離開了那個組織，但他留下的「井」讓那個組織繼續高效運作了十年。`, wisdom:'最有遠見的領導是建立制度，而不只是解決問題。問題會不斷出現，但好的制度讓問題永遠有地方找到水。' },
+
+  { id:49, title:'他革了一切除了自己', gua:'革', xiang:'澤中有火革，君子以治曆明時', type:'failure', story:`黎世安用三年時間把一家傳統製造公司改造成「業界最先進的數位化工廠」。他的改革計劃非常完整：全面導入智慧製造系統，推行敏捷管理，把原有的科層結構壓平。但他忘了一件事：他的工廠裡有六十二位平均年資十四年的師傅，他們是這家工廠真正的知識庫，他們知道哪台機器的怪癖，知道哪個製程需要人的判斷而不是演算法。在黎世安的改革計劃裡，他們的角色是「協助過渡」。三年後，二十八位師傅陸續離職，帶走的不只是人，是那些沒有被數位化的、裝在腦袋裡的幾十年的經驗。系統上線了，但良率下降了，一個核心的工藝流程出了問題，沒有人能在三個月內把它修回來，因為懂這個流程的師傅已經不在了。他在股東大會後對董事會說：「我革掉了所有我以為是阻礙的東西，結果發現我革掉的是基礎。」`, wisdom:'真正的改革者首先是深度的理解者。在革除舊秩序之前，必須先搞清楚：舊秩序裡哪些是應該被革除的積弊，哪些是不能革除的根基。' },
+
+  { id:50, title:'文化傳承的鼎器領導', gua:'鼎', xiang:'木上有火鼎，君子以正位凝命', type:'success', story:`高雅芬接任的是一家創立七十年的老企業。她知道她不能破壞這個文化，但她也知道文化若不更新，就是漸漸僵化。她做了一件創新的事：把公司的核心價值從過去的語言翻譯成當代的語言。不是改變，是翻譯。「誠信」還是誠信，但她讓年輕員工用自己的話說出它的意思。然後她把那些現代的詮釋和七十年前的創業故事並列展示，讓員工看見：根是同一條，但枝葉可以生長。「我不是要改變這家公司，」她說，「我是要讓這家公司的靈魂活在當代的身體裡。」`, wisdom:'文化的傳承不是複製過去，而是讓過去的精神在當下新生。最好的繼承者，是讓傳統與創新找到共同的根。' },
+
+  { id:51, title:'危機震撼後的自我重建', gua:'震', xiang:'洊雷震，君子以恐懼修省', type:'success', story:`馬志宏的公司遭遇了一場突如其來的公關危機，一則負面報導在社群媒體上瘋傳，雖然大部分內容失實，但真實的一部分問題卻被放大了。最初的震驚過後，他做了一件很多CEO不會做的事：他沒有先打官司，沒有先發新聞稿澄清，而是先把公司的所有主管叫進來問：「這裡面哪些部分是真的？」那次會議，他聽到了一些他從未知道的事情：流程上確實有一個漏洞，被媒體放大的那個問題雖然被誇大，但根本的疏忽是存在的。「這次危機是一個警鐘，」他說，「我要謝謝這個危機，讓我看見了一個本來可能在更壞的時機才被看見的問題。」公司公開承認了問題，修正了流程，並詳細說明了改善措施。公眾的反應意外地正面。`, wisdom:'震撼是最昂貴的老師，但也是最深刻的老師。在危機的恐懼中保持清醒，然後誠實地反省，才是真正從震撼中復原的方式。' },
+
+  { id:52, title:'守正不越位的分寸領導', gua:'艮', xiang:'兼山艮，君子以思不出其位', type:'success', story:`錢惠文做了二十年的副總裁，從未試圖當主角。「我知道我在什麼位置，」她說，「我知道這個位置的責任是什麼，我把這個責任做到最好。」她的角色是協助決策，她做得極好。她從不在公開場合挑戰上司的決定，但在私下的一對一中，她會清楚地說出她不同意的理由。她的邊界感讓她備受信任。有一次CEO提拔她晉升，她婉拒了：「我覺得我在現在的位置能做最多的貢獻。」CEO愣了很久說：「我見過很多人假裝謙虛，你是第一個真的知道自己在哪裡最有力量的人。」`, wisdom:'真正的分寸感是一種智慧：知道自己在哪裡最有價值，把力量放在正確的地方，而不是消耗在爭奪位置上。' },
+
+  { id:53, title:'循序漸進的文化建設', gua:'漸', xiang:'山上有木漸，君子以居賢德善俗', type:'success', story:`陳雅玲接手一個文化極度功利化的公司時，很多顧問建議她推出一套新的價值觀系統，大張旗鼓地宣傳。她沒有。「文化不能被宣傳出來，」她說，「文化只能被示範出來。」她的策略是：每一周做一件小事，展現她想要的文化。第一周她在公開場合承認了一個自己的決策錯誤並說明她學到了什麼。第二周她讚揚了一位拒絕走捷徑的員工。第三周她花了一天時間坐在客服部門，親自接聽客戶投訴電話……一年後有員工說：「公司好像不一樣了，但我說不出來是從什麼時候開始的。」「那就對了，」她說，「文化的改變感覺不到具體的時刻，因為它是每一天細微的積累。」`, wisdom:'文化改變是最難最慢的領導工作，也是最有力最持久的。欲速則不達，以身作則，每天一小步，才是真正的文化建設。' },
+
+  { id:54, title:'關係管理的長遠智慧', gua:'歸妹', xiang:'澤上有雷歸妹，君子以永終知弊', type:'success', story:`游文哲在業界最出名的是他的合作關係從不破裂。他有超過一百個長達十年以上的合作夥伴，沒有一個鬧過不愉快。「你怎麼做到的？」同行問。「我在每一段合作開始的時候就先想好結束，」他說。他的每一份合作協議都有一個「分手條款」：清楚規定若要終止合作，雙方的義務與保障。很多人以為這不吉利，他說這是誠信。「知道怎麼好好結束，才能好好開始。」因為提前想清楚了，很多潛在的衝突在開始時就被預防了。那些「分手條款」大多從未被使用。`, wisdom:'真正的長遠思維，是在每段關係開始時就把終局想清楚。提前預防，才是最好的保護。' },
+
+  { id:55, title:'鼎盛時期的公正治理', gua:'豐', xiang:'雷電皆至豐，君子以折獄致刑', type:'success', story:`蔡明珠的公司在最輝煌的時期，市場份額、品牌聲譽、員工士氣都達到了頂點。這時候誘惑也最大。她選擇了相反的方向。在公司最輝煌的三年，她推出了最嚴格的內部治理制度：成立獨立的員工申訴委員會；所有採購合同必須三方比價，沒有例外；設立匿名舉報渠道，任何層級的違規都可以舉報。「鼎盛時才是建立制度的最好時機，」她說，「因為那時候推行阻力最小，而且那時候若不建立，衰退時就更難建。」五年後公司遭遇了一次小的醜聞，但因為制度健全，很快被自我糾正，沒有演變成大危機。`, wisdom:'鼎盛之時最容易腐化；鼎盛之時也最適合建立制度。不在高峰時建立規矩，等到衰退，制度更難立足。' },
+
+  { id:56, title:'流動時代的靈活領導', gua:'旅', xiang:'山上有火旅，君子以明慎用刑', type:'success', story:`林宏達長年帶領團隊在不同文化、不同市場之間穿梭，他的公司有業務遍及十五個國家。「旅者之道：你是客，不是主。但你也不是無根的漂泊者。」他在每個新市場的準則是：進入前深度研究當地文化，找到真正了解當地的人當顧問；進入後先觀察三個月，不做大決策；開始行動後每個決定都清楚說明並快速執行，不拖泥帶水。「旅者的智慧是輕裝上路，快速學習，清晰行動，然後知道什麼時候該離開，」他說，「你不能用在家的方式旅行，也不能因為是旅行就沒有根。那個根是你的價值觀。」在十五個市場，他有十五種不同的領導風格，但只有一套價值觀。`, wisdom:'在變動不居的時代，靈活是必要的，但根本的價值觀不能隨環境漂移。輕裝旅行，但帶著自己的根。' },
+
+  { id:57, title:'溝通與說服的滲透式領導', gua:'巽', xiang:'隨風巽，君子以申命行事', type:'success', story:`宋雅玲的影響力不是來自地位，而是來自說話的方式。她從不命令，她說服。她的說服方式不是一次性的演講，而是像風一樣，一遍又一遍地讓人感受到。她推動的一個重要文化改變，從提出到全面落實，花了三年。每個季度她都用不同的方式再說一次。三年後，那個理念已經成為公司DNA的一部分，沒有人記得它最初是誰的想法，所有人都把它當成「一直以來就是這樣的」。「那就是成功，」她說。`, wisdom:'最有力的說服不是一次震撼，而是持續的滲透。讓理念深入人心，需要時間，需要耐心，需要一而再、再而三的溫柔堅持。' },
+
+  { id:58, title:'喜悅溝通的感染力領導', gua:'兌', xiang:'麗澤兌，君子以朋友講習', type:'success', story:`黃逸飛帶領的團隊在業界以創意和活力著稱，但他們不是因為有什麼特別的激勵制度，而是因為：他們很快樂。黃逸飛最重要的管理哲學只有一句話：「喜悅是會傳染的，所以我的工作是讓自己首先喜悅。」他的辦公室有一個不成文的規定：每週五下午有一個「喜悅分享會」，每人分享這一週讓他們感到喜悅的一件事，不限主題，可以是工作的，也可以是生活的。那些分享會漸漸讓同事之間的關係超越了工作層面，形成了真正的友誼。而友誼，是所有合作中最深的潤滑劑。`, wisdom:'喜悅是最有感染力的領導工具。一個真心喜悅的領導者，能讓整個組織都感受到那份活力，並因此產生更好的成果。' },
+
+  { id:59, title:'凝聚渙散人心的精神領導', gua:'渙', xiang:'風行水上渙，先王以享于帝立廟', type:'success', story:`魏承翰接手的是一個剛經歷了惡意分拆和市場崩潰的組織，員工士氣降到了冰點，每個人都在問：「我們還有未來嗎？」他知道這不是一個策略問題，是一個靈魂問題。他做的第一件事不是宣布新策略，而是找到了公司創辦人當年的一封信，那封信說明了這家公司最初為什麼存在。他在全體大會上請年紀最大的員工念出那封信。整個會場安靜了，有人低頭，有人眼眶紅了。「我們忘記了我們是誰，」他說，「讓我們重新記起來。這是我們的廟，這是我們的根。現在讓我們從這裡重新出發。」那一次大會後，有員工說：「那是我第一次感覺到，我不是在替這家公司工作，我是在為一件事工作。」`, wisdom:'當人心渙散，需要的不是新的計劃，而是重新找到靈魂的根源。精神領導，是所有領導力中最深層的那一種。' },
+
+  { id:60, title:'適度節制的規則領導', gua:'節', xiang:'澤上有水節，君子以制數度議德行', type:'success', story:`邱文俊被稱為業界最懂「分寸」的領導者。他的公司有規則，但不繁瑣；有自由，但不失序。他的制度設計原則有三：每一條規定必須說明理由，沒有理由的規定不成立；規定要盡量少而精，多餘的規定比沒有規定更壞；定期檢視，刪除過時的規定。他每年都做一次「制度清理日」，把公司所有的規定拿出來問：「這條還有必要嗎？」不必要的就刪除。「好的節制讓人感覺更自由，因為他們知道邊界在哪裡，邊界之內的空間完全屬於他們。」`, wisdom:'真正的秩序不是用繁瑣的規定堆砌的，而是用清晰的、有理由的、最少必要的規則構建的。節制本身需要節制。' },
+
+  { id:61, title:'以誠信為核心的信任領導', gua:'中孚', xiang:'澤上有風中孚，君子以議獄緩死', type:'success', story:`許明達的公司有一個讓競爭對手不理解的現象：他的客戶留存率九十五%，而且幾乎不需要業務員，主動開發新客戶都是客戶介紹客戶。秘密是什麼？「沒有秘密，」許明達說，「只有一件事：我說的每一句話都是真的。」他有一個不可破的原則：永遠不對客戶說他確定但實際上不確定的事。寧可說「我不知道，讓我查清楚再告訴你」，也不說一個模糊的「應該可以」。這個原則讓他多次失去了短期的交易，因為客戶有時候想聽確定的答案，而他給的是誠實的不確定。但長期下來，客戶都學會了：他說「可以」就是可以，他說「不知道」就是真的不知道。這種信賴，是任何行銷都買不到的。`, wisdom:'真誠不是策略，是品格。真正的中孚是言行合一，表裡如一，在有人看見和沒人看見時都一樣。' },
+
+  { id:62, title:'謹小慎微的精細管理', gua:'小過', xiang:'山上有雷小過，君子以行過乎恭喪過乎哀用過乎儉', type:'success', story:`葉雅琳管理的是一家精密儀器公司，一個細節的偏差可能造成整批產品報廢，甚至危及使用者安全。她有一個外人不理解的習慣：她每週親自抽查一批出貨產品的品管記錄，不是讓品管部門給她報告，而是她自己看原始數據。「你不信任品管部門嗎？」助理問。「我非常信任他們，」她說，「但我更信任第一手的資料。任何有人整理過的資料都已經是二手的了。」她的公司在二十年裡從未出現過一次重大品質事故。「小過不是失誤，是刻意的謹慎微過。稍稍過分的細心，換來的是大事的安全。」`, wisdom:'在細節管理上稍微過分的謹慎不是浪費，而是投資。細節決定成敗，在關鍵領域不存在「差不多就好」。' },
+
+  { id:63, title:'初吉終亂他沒有思患', gua:'既濟', xiang:'水在火上既濟，君子以思患而預防之', type:'failure',
+    story:`賀建德不知道那個規律。或者說他知道，但他以為那是別人的故事。
+
+他的公司在那一年達到了一個所有人都稱羨的位置：行業第一，市占超過四成，三家大型機構客戶剛剛簽約，員工數量從兩百人增加到六百人，他本人被評為年度最具影響力的企業家。
+
+他在年終晚宴上說：「我們到了。」那個晚上所有人鼓掌，有人流淚，有人擁抱。那是他人生中最快樂的夜晚之一。
+
+接下來那一年，他把主要的精力放在兩件事上：擴大規模和享受成功帶來的各種邀請。公司的日常運作他授權給了高管團隊，他相信公司的慣性會讓它繼續前進。
+
+問題是慣性是有限的。那個大規模擴張吸納了六百名員工，但管理系統沒有同步跟上。品質開始出問題，一個核心客戶投訴了三次，第四次直接終止合約。那份合約的金額佔當年度預算的百分之二十二。
+
+賀建德在收到消息的時候，正在一個頒獎典禮的後台等待出場。他把手機放回口袋，走上台，笑著接受了那個獎。
+
+那之後的十八個月是他職業生涯中最艱難的時期。不是因為一切都崩潰了，而是因為一切都在慢慢漏氣。公司沒有死，但它再也回不到那一年的高峰了。
+
+「我以為到了，」他後來說，「其實那一刻是我最危險的時刻。我卸下了所有的警覺，因為我覺得我已經安全了。」`,
+    wisdom:'成功是最精緻的陷阱，因為它讓你覺得可以放鬆。「初吉終亂」不是悲觀，是提醒：大功告成的那一刻，恰恰是需要最清醒、最謹慎的時刻。真正的領導者在鼓掌聲中，依然保持著那一絲涼意。' },
+
+  { id:64, title:'永未完成的領導之旅', gua:'未濟', xiang:'火在水上未濟，君子以慎辨物居方', type:'success',
+    story:`當周慶豐走到了職業生涯的最後一個重要位置，有人問他：「你有沒有覺得終於到了？」
+
+他搖搖頭，笑了笑。「沒有終於，」他說，「只有一直在路上。」
+
+他解釋：「我在三十歲的時候，以為有一個地方叫『到了』。五十歲的時候，我明白了：未濟才是人生的本質。事情永遠沒有完全完成，問題永遠沒有最終答案，領導者永遠有下一個課題要面對。」
+
+他的告別演說只說了一件事：「我希望你們記住我犯的每一個錯誤，都比我的每一個成就更值得你們學習。因為錯誤是誠實的，成功往往是幸運的。」
+
+易經以未濟終，而非以既濟終，這是最深的智慧：完成不是終點；在路上，才是恆常的狀態。領導者的旅程，沒有最後一章。`,
+    wisdom:'最成熟的領導智慧，是承認永遠沒有「到了」。保持謙遜、保持好奇、保持在路上的心態，是所有偉大領導者共同的秘密。這不是結束，是每一個新的開始。' }
+];
+
+// ── RENDER HEXAGRAM GRID ──
+function renderGrid(data) {
+  const grid = document.getElementById('hexagramGrid');
+  grid.innerHTML = data.map(h => `
+    <div class="hexagram-card ${h.type === 'failure' ? 'failure' : ''}" onclick="openModal(${h.id})" data-type="${h.type}">
+      <div class="card-number">第 ${h.id} 課</div>
+      <div class="card-title">${h.title}</div>
+      <div class="card-gua">☯ ${h.gua}卦</div>
+      ${h.type === 'failure' ? '<span class="card-badge badge-failure">反面示範</span>' : ''}
+      ${h.type === 'process' ? '<span class="card-badge badge-process">過程篇</span>' : ''}
+    </div>
+  `).join('');
+}
+renderGrid(hexagrams);
+
+// ── FEATURED ──
+const featured = [23, 47, 63, 29, 12, 49].map(id => hexagrams.find(h => h.id === id));
+document.getElementById('featuredGrid').innerHTML = featured.map((h, i) => {
+  const accents = ['', 'red-accent', 'jade-accent', '', 'red-accent', 'jade-accent'];
+  return `
+    <div class="featured-card ${accents[i]}" onclick="openModal(${h.id})">
+      <div class="featured-card-accent"></div>
+      <div class="featured-card-body">
+        <div class="featured-card-num">第 ${h.id} 課 · ${h.gua}卦</div>
+        <h3 class="featured-card-title">${h.title}</h3>
+        <div class="featured-card-gua">${h.xiang}</div>
+        <p class="featured-card-excerpt">${h.story.slice(0, 180)}……</p>
+      </div>
+      <div class="featured-card-footer">
+        <span class="featured-read-more">閱讀完整故事 →</span>
+        ${h.type === 'failure' ? '<span class="featured-badge">反面示範</span>' : ''}
+        ${h.type === 'process' ? '<span class="featured-badge" style="border-color:var(--jade-light);color:var(--jade-light)">過程篇</span>' : ''}
+      </div>
+    </div>
+  `;
+}).join('');
+
+// ── MODAL ──
+function openModal(id) {
+  const h = hexagrams.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('modalLesson').textContent = `第 ${h.id} 課`;
+  document.getElementById('modalTitle').textContent = h.title;
+  document.getElementById('modalGua').textContent = `${h.gua}卦`;
+  document.getElementById('modalXiang').textContent = `大象傳：${h.xiang}`;
+  document.getElementById('modalStory').textContent = h.story;
+  document.getElementById('modalWisdom').textContent = `★ ${h.wisdom}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+// ── FILTER ──
+function filterCards(type, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = type === 'all' ? hexagrams :
+    hexagrams.filter(h => h.type === type || (type === 'success' && h.type === 'success'));
+  renderGrid(filtered);
+}
+
+// ── SEARCH ──
+function searchHexagrams() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (!q) { renderGrid(hexagrams); return; }
+  const filtered = hexagrams.filter(h =>
+    h.title.includes(q) || h.gua.includes(q) || h.story.includes(q) || h.wisdom.includes(q)
+  );
+  renderGrid(filtered.length ? filtered : hexagrams);
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchHexagrams();
+});
+
+// ── NAV ──
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 500);
+  const prog = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressBar').style.width = prog + '%';
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-nav-link').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── INTERSECTIONOBSERVER ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .phi-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
